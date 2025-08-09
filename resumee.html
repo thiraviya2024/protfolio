@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume – Thiraviya P</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #111; /* Matches dark theme */
+        color: #fff;
+    }
+
+    /* Navigation bar same theme */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #000;
+        padding: 1rem 2rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #00ffff;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .nav-links li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .nav-links li a.active,
+    .nav-links li a:hover {
+        color: #00ffff;
+    }
+
+    /* Resume container */
+    .resume-container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 20px;
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 20px;
+        border: 2px solid #00ffff;
+        border-radius: 10px;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    /* Left column */
+    .resume-left {
+        border-right: 2px solid #00ffff;
+        padding-right: 15px;
+    }
+
+    /* Right column */
+    .resume-right {
+        padding-left: 15px;
+    }
+
+    h1, h2 {
+        color: #00ffff;
+        margin-bottom: 10px;
+    }
+
+    p, li {
+        line-height: 1.5;
+        margin-bottom: 8px;
+    }
+
+    a {
+        color: #ffcc00;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Thiraviya</div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Resume Content -->
+<div class="resume-container">
+    <!-- Left Column -->
+    <div class="resume-left">
+        <h1>Thiraviya P</h1>
+        <h2>Contact Information</h2>
+        <p><strong>Location:</strong> Vadalur, Cuddalore, Tamil Nadu</p>
+        <p><strong>Email:</strong> <a href="mailto:thiyathiya088@gmail.com">thiyathiya088@gmail.com</a></p>
+        <p><strong>GitHub:</strong> <a href="https://github.com/thiraviya2024" target="_blank">github.com/thiraviya2024</a></p>
+        <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/thiraviya-p" target="_blank">linkedin.com/in/thiraviya-p</a></p>
+        
+        <h2>Education</h2>
+        <p><strong>B.Tech – AI & Data Science</strong>, CKCET (2023–Present), CGPA: 8.66</p>
+        <p><strong>HSC</strong> – SD Eaden MHSS, Vadalur (2023) — 81%</p>
+        <p><strong>SSLC</strong> – SD Eaden MHSS, Vadalur (2021) — 100%</p>
+
+        <h2>Certifications</h2>
+        <ul>
+            <li>AI Bootcamp – NoviTech R&D</li>
+            <li>Front-End Dev – Ocean Academy</li>
+            <li>ML Workshop – Acharya College</li>
+            <li>Pandas – Vodafone Idea Foundation</li>
+        </ul>
+    </div>
+
+    <!-- Right Column -->
+    <div class="resume-right">
+        <h2>Career Objective</h2>
+        <p>Motivated AI & Data Science undergraduate passionate about solving real-world problems through innovation, teamwork, and technology. Eager to contribute to impactful projects.</p>
+
+        <h2>Projects</h2>
+        <ul>
+            <li><strong>AI-Driven Movie Recommendation:</strong> Collaborative filtering web app (Nan Mudhalvan Project)</li>
+            <li><strong>Dual-Nature Drone for Search & Rescue:</strong> AI drone for underwater and aerial detection</li>
+            <li><strong>Smart AI Dustbin for Women Safety:</strong> YOLO & TensorFlow-based alert system</li>
+            <li><strong>Crop Disease Prediction:</strong> Python-based disease classification system</li>
+            <li><strong>Front-End UI Design:</strong> Responsive HTML/CSS websites</li>
+            <li><strong>Keploy Fellowship:</strong> API testing, bug capture using open-source tools</li>
+        </ul>
+
+        <h2>Internships & Visits</h2>
+        <ul>
+            <li>Intern – Askan Technologies Pvt Ltd (Web Dev), Pondicherry</li>
+            <li>Visit – ML & Python, CodeBind, Trichy</li>
+            <li>Visit – Web Dev, CodeBind, Chennai</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

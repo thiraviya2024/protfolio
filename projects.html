@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects - Thiraviya Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('./images.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ffff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .nav-links li a.active, .nav-links li a:hover {
+      color: #00ffff;
+    }
+
+    .projects-section {
+      padding: 4rem 2rem;
+      background-color: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 10px #00ffff;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffff;
+      margin-bottom: 1rem;
+    }
+
+    .project-description {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .github-button {
+      padding: 0.5rem 1rem;
+      background-color: #00ffff;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .github-button:hover {
+      background-color: #00cccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Thiraviya</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="certificates.html">Certificates</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Projects Section -->
+  <section class="projects-section">
+    <h1 style="text-align:center; color:#00ffff;">My Projects</h1>
+    <div class="projects-container">
+
+      <div class="project-card">
+        <div class="project-title">🍳 Cooking Chatbot</div>
+        <div class="project-description">
+          A chatbot that suggests recipes based on available ingredients.<br>
+          <strong>Technologies:</strong> Python, Flask, HTML, CSS, NLP
+        </div>
+        <a href="https://github.com/thiraviya2024/cooking_chatbot" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🎬 AI Screener</div>
+        <div class="project-description">
+          An AI system that screens resumes and job applications using ML.<br>
+          <strong>Technologies:</strong> Python, Scikit-learn, Pandas
+        </div>
+        <a href="https://github.com/thiraviya2024/ai_screener" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🎞️ Movie Recommendation System</div>
+        <div class="project-description">
+          AI-driven content-based movie recommendation system.<br>
+          <strong>Technologies:</strong> Python, Pandas, Scikit-learn, Flask
+        </div>
+        <a href="https://github.com/thiraviya2024/movie" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🧠 Keploy API Testing Demo</div>
+        <div class="project-description">
+          Tests Flask APIs using Keploy to generate test cases from interactions.<br>
+          <strong>Technologies:</strong> Python, Flask, Keploy
+        </div>
+        <a href="https://github.com/thiraviya2024/keploy-flask-demo" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📊 Customer Segmentation</div>
+        <div class="project-description">
+          Clustering customers using unsupervised ML for business targeting.<br>
+          <strong>Technologies:</strong> Python, K-Means, Seaborn, Matplotlib
+        </div>
+        <a href="https://github.com/thiraviya2024/customer_segmentation" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📦 Food Menu Tracker</div>
+        <div class="project-description">
+          A tracker app to log meals and calories using Flask backend.<br>
+          <strong>Technologies:</strong> Flask, Python, HTML, CSS
+        </div>
+        <a href="https://github.com/thiraviya2024/food_menu_tracker" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📚 Motivational Quotes Generator</div>
+        <div class="project-description">
+          Shows random inspirational quotes and allows tweeting.<br>
+          <strong>Technologies:</strong> HTML, CSS, JavaScript
+        </div>
+        <a href="https://github.com/thiraviya2024/Quotes" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🚁 YOLOv8 Drone Object Detection</div>
+        <div class="project-description">
+          Real-time object detection in drone surveillance for rescue operations.<br>
+          <strong>Technologies:</strong> Python, YOLOv8, OpenCV, PyTorch
+        </div>
+        <a href="https://github.com/thiraviya2024/yolo" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Thiraviya. All rights reserved.</p>
+  </footer>
+</body>
+</html>

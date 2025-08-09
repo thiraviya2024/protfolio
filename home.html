@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thiraviya — AI & Data Science Portfolio</title>
+
+  <style>
+    /* Reset-ish */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+
+    /* Page background (site-wide translucent dark overlay) */
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background-color: #0b0f14; /* fallback dark */
+      color: #e6eef8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    /* NAV */
+    .navbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      padding:0.7rem 1rem;
+      background: rgba(0,0,0,0.6); /* your requested global overlay */
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand { font-weight:700; color:#9be7ff; font-size:1.1rem; letter-spacing:0.4px;}
+    .nav-links { display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; }
+    .nav-links a {
+      color:#e6eef8;
+      text-decoration:none;
+      padding:0.45rem 0.6rem;
+      border-radius:6px;
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .nav-links a:hover { background: rgba(155,231,255,0.06); color:#9be7ff; }
+
+    /* social icons */
+    .socials { display:flex; gap:0.5rem; align-items:center; }
+    .socials a { display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; background:transparent; color:#e6eef8; text-decoration:none; }
+    .socials a:hover { background: rgba(155,231,255,0.06); color:#9be7ff; }
+
+    /* SPLASH / WELCOME screen */
+    #splash {
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, rgba(2,6,23,0.9), rgba(6,10,30,0.95));
+      z-index:100;
+      padding:2rem;
+      text-align:center;
+      flex-direction:column;
+    }
+    .splash-card {
+      max-width:920px;
+      width:100%;
+      padding:2rem;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+    }
+    .splash-lines { margin-bottom:1.25rem; }
+    .splash-line {
+      font-size:2rem;
+      font-weight:700;
+      color:#9bd7ff; /* default light blue */
+      opacity:0;
+      transform: translateY(6px);
+      transition: all 420ms cubic-bezier(.2,.9,.2,1);
+      text-shadow: 0 0 0 rgba(255,192,230,0); /* pink shadow will animate */
+    }
+    .splash-line.show {
+      opacity:1;
+      transform:none;
+      animation: glow 1.3s ease-in-out;
+    }
+    @keyframes glow {
+      0%{ text-shadow:0 0 0 rgba(255,192,230,0); color:#6fbfe6;}
+      50%{ text-shadow:0 0 18px rgba(255,192,230,0.35); color:#4bb4ff; }
+      100%{ text-shadow:0 0 0 rgba(255,192,230,0); color:#9bd7ff;}
+    }
+    .splash-sub { margin-top:0.5rem; color:rgba(230,238,248,0.85); font-weight:600; }
+    .enter-row { margin-top:1.25rem; display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; }
+    .btn{
+      display:inline-block;
+      padding:0.6rem 1rem;
+      border-radius:8px;
+      background: #9be7ff;
+      color:#041224;
+      font-weight:700;
+      text-decoration:none;
+      cursor:pointer;
+      border:0;
+      box-shadow: 0 6px 18px rgba(11,15,20,0.45);
+    }
+    .btn.secondary { background:transparent; color:#9be7ff; border:1px solid rgba(155,231,255,0.12); box-shadow:none; }
+
+    /* MAIN content */
+    #main { display:none; min-height:100vh; padding:2.25rem 1rem 4rem 1rem; background: rgba(0,0,0,0.6); }
+    /* reveal once splash dismissed */
+    #main.visible { display:block; }
+
+    .hero {
+      max-width:1100px;
+      margin: 2rem auto;
+      display:flex;
+      gap:1.5rem;
+      align-items:center;
+      padding:1.25rem;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    /* left column */
+    .hero-left { flex:1; min-width:260px; }
+    .eyebrow { color: #9be7ff; font-weight:700; margin-bottom:0.5rem; letter-spacing:0.6px; }
+    .hero h1 { font-size:2.2rem; margin-bottom:0.4rem; color:#e9f7ff; }
+    .hero h1 .accent { color:#8bd6ff; text-shadow: 0 4px 22px rgba(75,180,255,0.06); }
+    .role { color: #bfeeff; font-weight:600; margin-bottom:0.85rem; }
+    .desc { color: rgba(230,238,248,0.85); margin-bottom:1rem; max-width:58ch; }
+    .cta-row { display:flex; gap:0.75rem; flex-wrap:wrap; }
+
+    /* right column (visual) */
+    .hero-right { width:340px; flex-shrink:0; display:flex; justify-content:center; align-items:center; }
+    .portrait {
+      width:320px; height:200px; border-radius:10px;
+      background: linear-gradient(135deg,#06314a,#07243a);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,0.9);
+      font-weight:700;
+      box-shadow: 0 14px 40px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      text-align:center;
+      padding:1rem;
+    }
+
+    /* Projects preview grid */
+    .cards { margin-top:1.25rem; display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:12px; border-radius:10px; box-shadow:0 8px 24px rgba(2,6,23,0.55);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.7); }
+    .card h4{ color:#9be7ff; margin-bottom:6px; }
+    .card p{ color:rgba(230,238,248,0.8); font-size:0.95rem; }
+
+    /* Footer */
+    footer { text-align:center; margin-top:2.5rem; color:rgba(230,238,248,0.6); font-size:0.9rem; }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero { flex-direction:column; }
+      .hero-right { width:100%; }
+      .portrait { width:100%; height:220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" role="banner">
+    <div class="brand">Thiraviya</div>
+
+    <nav class="nav-links" role="navigation" aria-label="Main navigation">
+      <a href="home.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="certificates.html">Certificates</a>
+      <a href="resumee.html">Resume</a>
+      <a href="contact.html">Contact</a>
+      <span class="socials" aria-hidden="false">
+        <!-- GitHub -->
+        <a href="https://github.com/thiraviya2024" target="_blank" rel="noopener noreferrer" title="GitHub">
+          <!-- simple GitHub icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.94 3.29 9.12 7.86 10.6.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.52.11-3.17 0 0 .97-.31 3.18 1.19a11.1 11.1 0 0 1 2.9-.39c.98.01 1.97.13 2.9.39 2.2-1.5 3.18-1.19 3.18-1.19.63 1.65.23 2.87.11 3.17.75.81 1.2 1.85 1.2 3.11 0 4.44-2.71 5.41-5.29 5.69.42.36.8 1.08.8 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.21.68.8.56 4.56-1.49 7.84-5.66 7.84-10.6C23.25 5.48 18.27.5 12 .5z"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://github.com/thiraviya2024" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.08 1 2.5 1 4.98 2.12 4.98 3.5zM.5 24h4V7.98h-4V24zM8.5 7.98V24h4v-8.6c0-3.4 4.5-3.67 4.5 0V24h4V13c0-6.66-7.2-6.41-8.5-3.14V7.98H8.5z"/>
+          </svg>
+        </a>
+      </span>
+    </nav>
+  </header>
+
+  <!-- Splash / Welcome -->
+  <section id="splash" aria-hidden="false" role="dialog" aria-label="Welcome">
+    <div class="splash-card" role="document">
+      <div class="splash-lines" aria-live="polite">
+        <div class="splash-line" id="s1">Welcome</div>
+        <div class="splash-line" id="s2">to</div>
+        <div class="splash-line" id="s3">Thiraviya's Portfolio</div>
+      </div>
+
+      <div class="splash-sub">Press <strong>Enter</strong> (or click) repeatedly to reveal lines — then "Enter Website".</div>
+
+      <div class="enter-row">
+        <button class="btn" id="enterBtn">Enter Website</button>
+        <button class="btn secondary" id="resetBtn" title="Start over (replay lines)">Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content (hidden until splash closed) -->
+  <main id="main" class="" role="main" aria-hidden="true">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="eyebrow">Hi — I'm</div>
+        <h1 id="hero-heading">Thiraviya <span class="accent">— AI & Data Science Aspirant</span></h1>
+        <div class="role" id="typedRole">AI Engineer · ML Enthusiast · Problem Solver</div>
+        <p class="desc">
+          I build practical machine-learning solutions that help people and organizations make better decisions.
+          My focus: computer vision, model deployment, and full-stack prototypes. Explore my projects, certificates and resume from the nav above.
+        </p>
+
+        <!-- projects -->
+        <!-- <div class="cta-row">
+          <a class="btn" href="projects.html">View Projects</a>
+          <a class="btn secondary" href="https://github.com/thiraviya2024" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/thiraviya" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <div class="cards" style="margin-top:16px;">
+          <div class="card">
+            <h4>Movie Recommender</h4>
+            <p>Content & collaborative filters to suggest personalized movies. (Python, Flask)</p>
+          </div>
+          <div class="card">
+            <h4>YOLO Drone Detection</h4>
+            <p>Real-time object detection integrated on drone feed. (YOLOv8, OpenCV)</p>
+          </div>
+          <div class="card">
+            <h4>Cooking Chatbot</h4>
+            <p>Recipe suggestions from available ingredients. (NLP, Flask)</p>
+          </div>
+        </div>
+      </div> -->
+
+
+      <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ffff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .nav-links li a.active, .nav-links li a:hover {
+      color: #00ffff;
+    }
+
+    .projects-section {
+      padding: 4rem 2rem;
+      background-color: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 10px #00ffff;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffff;
+      margin-bottom: 1rem;
+    }
+
+    .project-description {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .github-button {
+      padding: 0.5rem 1rem;
+      background-color: #00ffff;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .github-button:hover {
+      background-color: #00cccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Projects Section -->
+  <section class="projects-section">
+    <h1 style="text-align:center; color:#00ffff;">My Projects</h1>
+    <div class="projects-container">
+
+      <div class="project-card">
+        <div class="project-title">🍳 Cooking Chatbot</div>
+        <div class="project-description">
+          A chatbot that suggests recipes based on available ingredients.<br>
+          <strong>Technologies:</strong> Python, Flask, HTML, CSS, NLP
+        </div>
+        <a href="https://github.com/thiraviya2024/cooking_chatbot" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🎬 AI Screener</div>
+        <div class="project-description">
+          An AI system that screens resumes and job applications using ML.<br>
+          <strong>Technologies:</strong> Python, Scikit-learn, Pandas
+        </div>
+        <a href="https://github.com/thiraviya2024/ai_screener" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🎞️ Movie Recommendation System</div>
+        <div class="project-description">
+          AI-driven content-based movie recommendation system.<br>
+          <strong>Technologies:</strong> Python, Pandas, Scikit-learn, Flask
+        </div>
+        <a href="https://github.com/thiraviya2024/movie" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🧠 Keploy API Testing Demo</div>
+        <div class="project-description">
+          Tests Flask APIs using Keploy to generate test cases from interactions.<br>
+          <strong>Technologies:</strong> Python, Flask, Keploy
+        </div>
+        <a href="https://github.com/thiraviya2024/keploy-flask-demo" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📊 Customer Segmentation</div>
+        <div class="project-description">
+          Clustering customers using unsupervised ML for business targeting.<br>
+          <strong>Technologies:</strong> Python, K-Means, Seaborn, Matplotlib
+        </div>
+        <a href="https://github.com/thiraviya2024/customer_segmentation" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📦 Food Menu Tracker</div>
+        <div class="project-description">
+          A tracker app to log meals and calories using Flask backend.<br>
+          <strong>Technologies:</strong> Flask, Python, HTML, CSS
+        </div>
+        <a href="https://github.com/thiraviya2024/food_menu_tracker" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">📚 Motivational Quotes Generator</div>
+        <div class="project-description">
+          Shows random inspirational quotes and allows tweeting.<br>
+          <strong>Technologies:</strong> HTML, CSS, JavaScript
+        </div>
+        <a href="https://github.com/thiraviya2024/Quotes" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">🚁 YOLOv8 Drone Object Detection</div>
+        <div class="project-description">
+          Real-time object detection in drone surveillance for rescue operations.<br>
+          <strong>Technologies:</strong> Python, YOLOv8, OpenCV, PyTorch
+        </div>
+        <a href="https://github.com/thiraviya2024/yolo" class="github-button" target="_blank">GitHub</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- certificates -->
+   <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-links li a.active {
+      border-bottom: 2px solid white;
+    }
+
+    .certificates-section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .certificates-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    .certificate-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    .certificate-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .certificate-card p {
+      margin-top: 0.5rem;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- <header>
+    <nav class="navbar">
+      <div class="logo">Thiraviya</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html" class="active">Certificates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header> -->
+
+  <section class="certificates-section">
+    <h1 class="section-title">My Certificates</h1>
+    <div class="certificates-container">
+      <!-- Replace certificateX.jpg with actual filenames -->
+      <div class="certificate-card">
+        <img src="./certificate1.jpg" alt="Certificate 1" />
+        <p>AI Workshop Participation - 2025</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate2.jpg" alt="Certificate 2" />
+        <p>Web Development Bootcamp</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate3.jpg" alt="Certificate 3" />
+        <p>Data Science & Analytics Seminar</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate4.jpg" alt="Certificate 4" />
+        <p>Python for Beginners</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate5.jpg" alt="Certificate 5" />
+        <p>Machine Learning Basics</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate6.jpg" alt="Certificate 6" />
+        <p>Cloud Computing - AWS</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate7.jpg" alt="Certificate 7" />
+        <p>Big Data Workshop</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate8.jpg" alt="Certificate 8" />
+        <p>Hackathon Participation</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate9.jpg" alt="Certificate 9" />
+        <p>Cyber Security Essentials</p>
+      </div>
+      <div class="certificate-card">
+        <img src="./certificate10.jpg" alt="Certificate 10" />
+        <p>Nan Mudhalvan Certification</p>
+      </div>
+    </div>
+  </section>
+  <!-- resume -->
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume – Thiraviya P</title>
+<style>
+    /* Scope styles only to resume page */
+    .resume-page {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .resume-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .resume-header h1 {
+        color: #00ffff;
+        margin-bottom: 5px;
+    }
+
+    .resume-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .resume-left, .resume-right {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .resume-section h2 {
+        border-bottom: 2px solid #00ffff;
+        padding-bottom: 5px;
+        margin-top: 20px;
+        color: #00ffff;
+    }
+
+    .resume-section p, .resume-section li {
+        line-height: 1.6;
+    }
+
+    .resume-section a {
+        color: #00ffff;
+        text-decoration: none;
+    }
+
+    .resume-section a:hover {
+        text-decoration: underline;
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+
+    @media screen and (max-width: 768px) {
+        .resume-container {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="resume-page">
+    <div class="resume-header">
+        <h1>Resume – Thiraviya P</h1>
+    </div>
+
+    <div class="resume-container">
+        <!-- LEFT COLUMN -->
+        <div class="resume-left resume-section">
+            <h2>Contact Information</h2>
+            <p><strong>Location:</strong> Vadalur, Cuddalore, Tamil Nadu</p>
+            <p><strong>Email:</strong> <a href="mailto:thiyathiya088@gmail.com">thiyathiya088@gmail.com</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/thiraviya2024" target="_blank">github.com/thiraviya2024</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/thiraviya-p" target="_blank">linkedin.com/in/thiraviya-p</a></p>
+
+            <h2>Career Objective</h2>
+            <p>Motivated AI & Data Science undergraduate passionate about solving real-world problems through innovation, teamwork, and technology. Eager to contribute to impactful projects.</p>
+
+            <h2>Education</h2>
+            <ul>
+                <li><strong>B.Tech – AI & Data Science</strong>, CKCET (2023–Present), CGPA: 8.66</li>
+                <li><strong>HSC</strong> – SD Eaden MHSS, Vadalur (2023) — 81%</li>
+                <li><strong>SSLC</strong> – SD Eaden MHSS, Vadalur (2021) — 100%</li>
+            </ul>
+
+            <h2>Certifications</h2>
+            <ul>
+                <li>AI Bootcamp – NoviTech R&D</li>
+                <li>Front-End Development – Ocean Academy</li>
+                <li>ML Workshop – Acharya College</li>
+                <li>Pandas – Vodafone Idea Foundation</li>
+            </ul>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="resume-right resume-section">
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>AI-Driven Movie Recommendation:</strong> Collaborative filtering web app (Nan Mudhalvan Project)</li>
+                <li><strong>Dual-Nature Drone for Search & Rescue:</strong> AI drone for underwater and aerial detection</li>
+                <li><strong>Smart AI Dustbin for Women Safety:</strong> YOLO & TensorFlow-based alert system</li>
+                <li><strong>Crop Disease Prediction:</strong> Python-based disease classification system</li>
+                <li><strong>Front-End UI Design:</strong> Responsive HTML/CSS websites</li>
+                <li><strong>Keploy Fellowship:</strong> API testing, bug capture using open-source tools</li>
+            </ul>
+
+            <h2>Internships & Visits</h2>
+            <ul>
+                <li>Intern – Askan Technologies Pvt Ltd (Web Dev), Pondicherry</li>
+                <li>Visit – ML & Python, CodeBind, Trichy</li>
+                <li>Visit – Web Dev, CodeBind, Chennai</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+  
+<!-- about -->
+<section id="about" style="background-color: rgba(0, 0, 0, 0.6); color: white; padding: 60px 20px; text-align: center;">
+  <div style="max-width: 900px; margin: auto;">
+    <h2 style="font-size: 2.5em; margin-bottom: 20px;">About Me</h2>
+    <p style="font-size: 1.2em; line-height: 1.8; margin-bottom: 20px;">
+      Hi! I'm <strong>Thiraviya</strong>, an aspiring engineer currently pursuing a degree in Artificial Intelligence and Data Science under Anna University. My journey is driven by curiosity and a strong will to use technology for societal good.
+    </p>
+    <p style="font-size: 1.2em; line-height: 1.8; margin-bottom: 20px;">
+      I specialize in building intelligent systems that solve real-world problems. My major projects include AI-powered drones for disaster rescue, movie recommendation systems using ML, customer segmentation using clustering, cooking chatbots, and more. Most of my work is available on my GitHub.
+    </p>
+    <p style="font-size: 1.2em; line-height: 1.8; margin-bottom: 20px;">
+      My tech stack includes Python, Flask, Machine Learning, HTML, CSS, JavaScript, and tools like YOLO, Keploy, and Streamlit. I enjoy exploring new technologies and transforming innovative ideas into real applications.
+    </p>
+    <p style="font-size: 1.2em; line-height: 1.8;">
+      I believe in continuous learning, collaboration, and problem-solving. My goal is to contribute meaningfully to the tech industry while solving practical challenges that impact everyday life.
+    </p>
+    <div style="margin-top: 30px;">
+      <a href="https://github.com/thiraviya2024" target="_blank" 
+         style="color: #00acee; text-decoration: none; margin: 0 15px; font-weight: bold;">GitHub</a>
+      <a href="https://www.linkedin.com/in/thiraviya-p-a8a0122a5/" target="_blank" 
+         style="color: #0077b5; text-decoration: none; margin: 0 15px; font-weight: bold;">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- contact -->
+
+<section id="contact" style="color: white; padding: 40px; max-width: 900px; margin: auto;">
+    <h1>Contact Me</h1>
+    <p>If you’d like to get in touch, feel free to use the details below:</p>
+
+    <ul style="list-style: none; padding: 0; line-height: 1.8;">
+        <li><strong>Phone:</strong> +91-8946067733</li>
+        <li><strong>Email:</strong> thiyathiya088@gmail.com</li>
+        <!-- <li><strong>Address:</strong> No.12, Sample Street, Chennai, Tamil Nadu</li> -->
+    </ul>
+
+    <p>You can also connect with me on my social platforms:</p>
+    <ul style="list-style: none; padding: 0; line-height: 1.8;">
+        <li><a href="https://www.linkedin.com/in/thiraviya-p-a8a0122a5/" style="color: lightblue; text-decoration: none;">LinkedIn</a></li>
+        <li><a href="https://github.com/thiraviya2024" style="color: lightblue; text-decoration: none;">GitHub</a></li>
+        <li><a href="#" style="color: lightblue; text-decoration: none;">Instagram</a></li>
+    </ul>
+</section>
+
+ <!-- form -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Form</title>
+<style>
+    /* Form-specific styles only */
+    .feedback-form {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .feedback-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+    .feedback-form label {
+        display: block;
+        margin: 10px 0 5px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea,
+    .feedback-form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 5px;
+        background: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    .feedback-form input::placeholder,
+    .feedback-form textarea::placeholder {
+        color: #ccc;
+    }
+
+    /* Theme-matching button */
+    .feedback-form button {
+        width: 100%;
+        padding: 12px;
+        background: #ff6600; /* Change to match your theme color */
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .feedback-form button:hover {
+        background: #e65c00;
+    }
+</style>
+</head>
+<body>
+
+<div class="feedback-form">
+    <h2>Get In Touch</h2>
+    <form action="https://formspree.io/f/xeozrvdo" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+            <option value="4">⭐⭐⭐⭐ - Good</option>
+            <option value="3">⭐⭐⭐ - Average</option>
+            <option value="2">⭐⭐ - Poor</option>
+            <option value="1">⭐ - Very Poor</option>
+        </select>
+
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" name="feedback" placeholder="Your feedback here..." rows="4" required></textarea>
+
+        <button type="submit">Send Feedback</button>
+    </form>
+</div>
+
+
+</body>
+</html>
+
+<!--  
+   <div class="hero-right" aria-hidden="false">
+        <div class="portrait">
+          AI • ML • Python
+          <div style="font-size:11px; margin-top:8px; color:rgba(255,255,255,0.75); font-weight:500;">Thiraviya — Projects & Resume inside</div>
+        </div>
+      </div>
+    </section> -->
+     
+
+    <footer>
+      © <span id="year"></span> Thiraviya — Built with curiosity ✦ View my work on GitHub
+    </footer>
+  </main>
+
+  <script>
+    /* Splash: show lines one by one on Enter key or button click.
+       After all lines shown, Enter Website button becomes active (dismisses splash). */
+    (function(){
+      const lines = Array.from(document.querySelectorAll('.splash-line'));
+      const enterBtn = document.getElementById('enterBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const splash = document.getElementById('splash');
+      const main = document.getElementById('main');
+      let idx = 0;
+
+      function showNextLine(){
+        if(idx < lines.length){
+          lines[idx].classList.add('show');
+          idx++;
+          if(idx === lines.length){
+            // give a small delay then enable enter to proceed
+            enterBtn.textContent = 'Enter Website';
+          }
+        }
+      }
+
+      // Keydown listener for Enter (works on laptop keyboard)
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+          if (splash && splash.style.display !== 'none' ){
+            // if not all lines shown, reveal next
+            if(idx < lines.length){
+              showNextLine();
+            } else {
+              // all lines shown — proceed to site
+              dismissSplash();
+            }
+          }
+        }
+      });
+
+      // Click on Enter button: if lines remain reveal next, otherwise dismiss
+      enterBtn.addEventListener('click', function(){
+        if(idx < lines.length){
+          showNextLine();
+        } else {
+          dismissSplash();
+        }
+      });
+
+      // Replay
+      resetBtn.addEventListener('click', function(){
+        lines.forEach(l => l.classList.remove('show'));
+        idx = 0;
+        enterBtn.textContent = 'Enter Website';
+      });
+
+      function dismissSplash(){
+        splash.style.display = 'none';
+        main.classList.add('visible');
+        main.setAttribute('aria-hidden','false');
+        // set year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // small typed role animation
+        startRoleTyping();
+      }
+
+      /* typed-role effect (simple, no libs) */
+      const roleEl = document.getElementById('typedRole');
+      const roles = [
+        'AI Engineer',
+        'Machine Learning Enthusiast',
+        'Computer Vision Student',
+        'Full-stack ML Prototyper'
+      ];
+      let rIdx = 0;
+      function startRoleTyping(){
+        if(!roleEl) return;
+        let charIdx = 0;
+        roleEl.textContent = '';
+        function type(){
+          const text = roles[rIdx];
+          if(charIdx < text.length){
+            roleEl.textContent = text.slice(0, charIdx+1);
+            charIdx++;
+            setTimeout(type, 70);
+          } else {
+            // pause then delete
+            setTimeout(() => erase(), 900);
+          }
+        }
+        function erase(){
+          const text = roles[rIdx];
+          if(charIdx > 0){
+            roleEl.textContent = text.slice(0, charIdx-1);
+            charIdx--;
+            setTimeout(erase, 45);
+          } else {
+            // next role
+            rIdx = (rIdx + 1) % roles.length;
+            setTimeout(type, 200);
+          }
+        }
+        type();
+      }
+    })();
+  </script>
+</body>
+</html>
